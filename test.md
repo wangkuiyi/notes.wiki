@@ -91,7 +91,7 @@ def autodiff_ast(func, wrt, motion, mode, preserve_result, check_dims, verbose):
 Invocations:
 
 1. `annotate.resolve_calls`
-1. `anf.anf`
+1. [`anf.anf`](#anfanf)
 1. [`reverse_ad.reverse_ad`](#reverse_adreverse_ad)
 1. `reverse_ad.joint`
 
