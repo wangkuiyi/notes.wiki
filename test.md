@@ -92,7 +92,7 @@ Invocations:
 
 1. `annotate.resolve_calls`
 1. `anf.anf`
-1. `reverse_ad.reverse_ad`
+1. [`reverse_ad.reverse_ad`](#reverse_adreverse_ad)
 1. `reverse_ad.joint`
 
 
