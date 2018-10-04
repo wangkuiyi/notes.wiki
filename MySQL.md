@@ -19,7 +19,8 @@ docker run --rm \
 
 - the `--name` option names the container to `mysql01`, which can be used to refer to this container.
 
-## Run MySQL Client in the Same Container
+
+## Run MySQL Client in the Server Container
 
 ```bash
 docker exec -it mysql01 mysql -uroot -p
@@ -38,7 +39,18 @@ This command executes the command `mysql`, which is the command line tool of MyS
   create database yi;
   ```
 
-## Connect to Remove MySQL Server
+## Run Client in Another Container on the Same Host
+
+```bash
+docker run --rm -it \
+   -v /tmp/test1:/var/lib/mysql \
+   mysql/mysql-server \
+   mysql -uroot -p
+```
+
+- The `-v` option maps the database directory on the host to the client container. This mapping is necessary because, by default, the client talks to the server via Unix socket `/var/lib/mysql/mysql.sock`, which is `/tmp/test1/mysql.sock` on the host.
+
+## Run Client in a Container on a Remove Computer
 
 ```bash
 docker run \
