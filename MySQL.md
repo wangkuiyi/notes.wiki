@@ -37,3 +37,11 @@ This command executes the command `mysql`, which is the command line tool of MyS
   show databases;
   create database yi;
   ```
+
+## Connect to Remove MySQL Server
+
+```bash
+docker run --rm \
+   mysql/mysql-server \
+   mysql -h 
+```
