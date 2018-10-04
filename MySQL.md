@@ -41,7 +41,8 @@ This command executes the command `mysql`, which is the command line tool of MyS
 ## Connect to Remove MySQL Server
 
 ```bash
-docker run --rm \
+docker run \
+   --rm -it \
    mysql/mysql-server \
-   mysql -h 
+   mysql -h 192.168.1.3 -p 3306 -uroot -p
 ```
