@@ -5,6 +5,8 @@ docker run --rm \
    -v/tmp/test1:/var/lib/mysql \
    --name mysql01 \
    -e MYSQL_ROOT_PASSWORD=root \
+   -e MYSQL_ROOT_HOST=% \
+   -p 3306:3306 \
    -d \
    mysql/mysql-server
 ```
