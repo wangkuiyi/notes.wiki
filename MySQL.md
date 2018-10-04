@@ -17,8 +17,17 @@ docker run --rm \
 
 - the `-e` option sets the root password of MySQL to "root".  Feel free to set it to any password you like.
 
+- the second `-e` options sets `MYSQL_ROOT_HOST` to a wildcard so that clients running on any host could connect to the server as the user "root".  This [trick](https://github.com/docker-library/mysql/issues/241#issuecomment-263011059) is supposed to work; however, it doesn't work with me. I had to follow this [trick](https://stackoverflow.com/a/50385828) to connect to the MySQL server from a client running inside the server container, or another container on the same host, to enable remote TCP/IP connections:
+
+  ```sql
+  CREATE USER 'root'@'%' IDENTIFIED BY 'root';
+  GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
+  FLUSH PRIVILEGES;
+  ```
+
 - the `--name` option names the container to `mysql01`, which can be used to refer to this container.
 
+- the `-p` option maps the port 3306, on which the MySQL server listens, to the same port on the host, so that clients could connect to the server via TCP/IP.
 
 ## Run MySQL Client in the Server Container
 
