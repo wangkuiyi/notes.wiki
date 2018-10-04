@@ -48,7 +48,7 @@ This command executes the command `mysql`, which is the command line tool of MyS
   create database yi;
   ```
 
-## Run Client in Another Container on the Same Host
+## Run Client in a Different Container on the Same Host
 
 ```bash
 docker run --rm -it \
@@ -59,7 +59,7 @@ docker run --rm -it \
 
 - The `-v` option maps the database directory on the host to the client container. This mapping is necessary because, by default, the client talks to the server via Unix socket `/var/lib/mysql/mysql.sock`, which is `/tmp/test1/mysql.sock` on the host.
 
-## Run Client in a Container on a Remove Computer
+## Run Client in a Container on a Remote Host
 
 ```bash
 docker run \
@@ -67,3 +67,7 @@ docker run \
    mysql/mysql-server \
    mysql -h 192.168.1.3 -p 3306 -uroot -p
 ```
+
+- the `-h` option tells the client where the server is running on.  In this example, the given IP is the one of the host where I ran the MySQL server container.
+
+Please be aware that the above command works only if the server allows remote connections.
