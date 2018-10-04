@@ -1,5 +1,3 @@
-# MySQL HowTo
-
 ## Run MySQL Server in a Docker Container
 
 ```bash
@@ -25,4 +23,15 @@ docker run --rm \
 docker exec -it mysql01 mysql -uroot -p
 ```
 
-This command executes the command `mysql`, which is the command line tool of MySQL, in the container named `mysql01`.  The command line flags of `mysql` include `-u`, which specifies the username of MySQL, and `-p`, which makes MySQL prompts for the password.  For this example, we should type the password "root", which was set in the previous command.
+This command executes the command `mysql`, which is the command line tool of MySQL, in the container named `mysql01`.  
+
+- The command line flags of `mysql` include `-u`, which specifies the username of MySQL, and `-p`, which makes MySQL prompts for the password.  For this example, we should type the password "root", which was set in the previous command.
+
+- Please wait for a few seconds after the starting of the MySQL server container before we execute the client; otherwise, the startup of the client might fail.
+
+- Once we get into the MySQL client, we can type SQL commands, e.g., 
+
+  ```sql
+  show databases;
+  create database yi;
+  ```
