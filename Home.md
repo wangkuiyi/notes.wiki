@@ -1,3 +1,3 @@
 Welcome to the notes wiki!
 
-[MySQL](MySQL)
+[MySQL Server and Client Running in Docker Containers](MySQL-Server-and-Client-Running-in-Docker-Containers)
