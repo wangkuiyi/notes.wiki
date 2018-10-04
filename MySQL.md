@@ -14,3 +14,15 @@ docker run --rm \
 - the `-v` option ensures that the database is saved on the host.  The default directory where MySQL saves the database is `/var/lib/mysql`. This directory can be configured in `/etc/mysql/my.cnf`, as explained in [this post](https://www.mkyong.com/mysql/where-does-mysql-stored-the-data-in-my-harddisk/).  By overlaying the directory `/tmp/test1` on the host to `/var/lib/mysql`, we "cheat" MySQL to save databases on the host.  So, we can kill the container and restart it, and the database is still there.
 
   Please be aware that the directory on the host must be empty the first time we run the above command; otherwise, MySQL would fail to initialize.  I figured out this problem after several failures using `docker logs`.
+
+- the `-e` option sets the root password of MySQL to "root".  Feel free to set it to any password you like.
+
+- the `--name` option names the container to `mysql01`, which can be used to refer to this container.
+
+## Run MySQL Client in the Same Container
+
+```bash
+docker exec -it mysql01 mysql -uroot -p
+```
+
+This command executes the command `mysql`, which is the command line tool of MySQL, in the container named `mysql01`.  The command line flags of `mysql` include `-u`, which specifies the username of MySQL, and `-p`, which makes MySQL prompts for the password.  For this example, we should type the password "root", which was set in the previous command.
