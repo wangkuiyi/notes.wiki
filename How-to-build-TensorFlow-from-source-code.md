@@ -1,0 +1,88 @@
+On either Mac or Linux, or any other OS, we don't have to install and configure the building tools; instead, we can use a Docker image where all tools have been installed and properly configured.
+
+1. Get the Docker image containing all the building tools:
+
+   ```bash
+   docker pull tensorflow/tensorflow:latest-devel
+   ```
+
+1. Then, let's get the source code. On any OS, please install git using the native package manager. For example, on Ubuntu, please
+
+   ```bash
+   sudo apt-get install git
+   ```
+
+   or, on Mac,
+
+   ```bash
+   brew install git
+   ```
+
+   Then, use the git just installed, let's clone tensorflow source code:
+
+   ```bash
+   git clone --recursive https://github.com/tensorflow/tensorflow
+   cd tensorflow
+   ```
+
+   By default, we will be on the `master` branch.  Feel free to do you change in your feature branches, or switch to a release branch, for example:
+
+   ```bash
+   git checkout v1.11.0
+   git checkout -b v1.11.0
+   ```
+
+1. Then, let us start a Docker container running the `tensorflow/tensorflow:latest-devel` image:
+
+   ```bash
+   docker run --rm -it -w /tensorflow -v $PWD:/tensorflow -e "HOST_PERMS=$(id- u):$(id-g)" tensorflow/tensorflow:latest-devel /bin/bash
+   ```
+
+   Please be aware that the directory `/tensorflow` in the container would be the working directory, which is the current directory on the host.  We also pass the user id and group id on the host to the container via the environment variable `HOST_PERMS`, so that in the container, we can `chmod` generated files to be their usual mode on the host, instead of root.
+
+1. From now on, we will be working in the container.  Let us first configure the building:
+
+   ```bash
+   ./configure
+   ```
+
+   Usually, I would simply choose all the default options by hitting enter all the way down.
+
+1. Build the pip package builder:
+
+   ```bash
+   bazel build --config=opt //tensorflow/tools/pip_package:build_pip_package
+   ```
+
+1. Build the pip package and save it into `/tensorflow`:
+
+   ```bash
+   ./bazel-bin/tensorflow/tools/pip_package/build_pip_package /tensorflow
+   ```
+
+1. Change the generated wheel file into the usual mode as on the host:
+
+   ```bash
+   chown $HOST_PERMS /mnt/tensorflow-*.whl
+   ```
+
+1. Let's now try the new pip package. First, we need to uninstall the current tensorflow pip package, then we install the newly built one:
+
+   ```bash
+   pip uninstall tensorflow
+   pip install /tensorflow/tensorflow-*.whl
+   ```
+
+1. Now, we can verify if the new package works.  First, we need to switch to a directory out from `/tensorflow`, so we don't import from the source directory:
+
+   ```bash
+   cd /tmp  # other directories also work
+   ```
+
+   then, we can try import the newly installed tensorflow package and verify it:
+
+   ```bash
+   python
+   >>> import tensorflow
+   >>> print(tensorflow.__version__)
+   ```
