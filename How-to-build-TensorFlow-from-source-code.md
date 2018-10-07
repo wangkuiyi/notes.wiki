@@ -86,3 +86,5 @@ On either Mac or Linux, or any other OS, we don't have to install and configure 
    >>> import tensorflow
    >>> print(tensorflow.__version__)
    ```
+
+1. Now, let us quit from Python and from the Docker container.  We should see the `tensorflow-*.whl` file on the host in the current directory.
