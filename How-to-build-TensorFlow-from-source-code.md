@@ -35,7 +35,13 @@ On either Mac or Linux, or any other OS, we don't have to install and configure 
 1. Then, let us start a Docker container running the `tensorflow/tensorflow:latest-devel` image:
 
    ```bash
-   docker run --rm -it -w /tensorflow -v $PWD:/tensorflow -e "HOST_PERMS=$(id -u):$(id -g)" tensorflow/tensorflow:latest-devel /bin/bash
+   docker run --rm -it \
+      -w /tensorflow \
+      -v $PWD:/tensorflow \
+      -v $HOME/.cache:/root/.cache \
+      -e "HOST_PERMS=$(id -u):$(id -g)" \
+      tensorflow/tensorflow:latest-devel \
+      /bin/bash
    ```
 
    Please be aware that the directory `/tensorflow` in the container would be the working directory, which is the current directory on the host.  We also pass the user id and group id on the host to the container via the environment variable `HOST_PERMS`, so that in the container, we can `chmod` generated files to be their usual mode on the host, instead of root.
