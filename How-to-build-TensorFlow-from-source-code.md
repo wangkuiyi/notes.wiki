@@ -1,3 +1,7 @@
+To contribute to TensorFlow, we need to build TensorFlow from source code.  The [official guide](https://www.tensorflow.org/install/source) is great. However, it interleaves the native building process and that using Docker and makes it confusing because packages needed by the former are not by the latter.  Also, we found some useful tricks to start Docker containers in practices that are not in the official guide.  Hence this document.
+
+----
+
 On either Mac or Linux, or any other OS, we don't have to install and configure the building tools; instead, we can use a Docker image where all tools have been installed and properly configured.
 
 1. Get the Docker image containing all the building tools:
