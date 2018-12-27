@@ -21,3 +21,9 @@ How if we want to run C++ programs on the cluster?
 ## Spark and Kubernetes
 
 On https://spark.apache.org/docs/latest/cluster-overview.html#cluster-manager-types, Kubernetes is listed as one of the cluster managers in addition to Mesos and YARN. Does this mean that the integration of Spark and Kubernetes is officially supported?
+
+## SparkSQL and Storage
+
+![](https://www.tutorialspoint.com/spark_sql/images/spark_sql_architecture.jpg)
+
+It seems that SparkSQL is a Spark library that accesses data sources in JSON files or Hive and provides APIs for Python, Scala, Java, R, and HiveQL?
