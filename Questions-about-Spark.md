@@ -5,3 +5,10 @@ According to https://www.tutorialspoint.com/apache_spark/apache_spark_introducti
 ![](https://www.tutorialspoint.com/apache_spark/images/spark_built_on_hadoop.jpg)
 
 Which is the one people usually do?
+
+
+According to https://spark.apache.org/docs/latest/cluster-overview.html
+
+> Next, it sends your application code (defined by JAR or Python files passed to SparkContext) to the executors. Finally, SparkContext sends tasks to the executors to run.
+
+How if we want to run C++ programs on the cluster?
