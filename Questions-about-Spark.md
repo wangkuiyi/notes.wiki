@@ -16,3 +16,8 @@ According to https://spark.apache.org/docs/latest/cluster-overview.html
 > Next, it sends your application code (defined by JAR or Python files passed to SparkContext) to the executors. Finally, SparkContext sends tasks to the executors to run.
 
 How if we want to run C++ programs on the cluster?
+
+
+## Spark and Kubernetes
+
+On https://spark.apache.org/docs/latest/cluster-overview.html#cluster-manager-types, Kubernetes is listed as one of the cluster managers in addition to Mesos and YARN. Does this mean that the integration of Spark and Kubernetes is officially supported?
