@@ -1,5 +1,7 @@
-In https://www.tutorialspoint.com/apache_spark/index.htm, it says
+According to https://www.tutorialspoint.com/apache_spark/apache_spark_introduction.htm:
 
-> Apache Spark ... was built on top of Hadoop MapReduce and it extends the MapReduce model to efficiently use more types of computations which includes Interactive Queries and Stream Processing. 
+> The following diagram shows three ways of how Spark can be built with Hadoop components.
 
-However, few years ago what I heart about Spark is another distributed computing framework other than MapReduce. What on earth is the relationship between Spark and MapReduce?
+![](https://www.tutorialspoint.com/apache_spark/images/spark_built_on_hadoop.jpg)
+
+Which is the one people usually do?
