@@ -26,3 +26,37 @@ As a developer, I am going to install tangent into the official TensorFlow Docke
    ```bash
    export PYTHONPATH=/work
    ```
+
+1. Let us try an example program. We could edit it on the host using whatever editor you like and put it in the cloned directory as `a.py`.  My simple example that uses TensorFlow Eager Execution is attached at the end of this page.  Then, inside the container, we can run it using the following command:
+
+   ```bash
+   python a.py
+   ```
+
+## A Simple Example
+
+The following example comes from 
+
+1. https://github.com/google/tangent/blob/master/README.md, and
+1. https://github.com/google/tangent/issues/80#issuecomment-419987803
+
+```python
+import tangent
+import tensorflow as tf
+
+tf.enable_eager_execution()
+tf.executing_eagerly()
+
+
+def f(W, x):
+    h1 = tf.matmul(x, W)
+    h2 = tf.tanh(h1)
+    out = tf.reduce_sum(h2)
+    return out
+
+
+dfdW = tangent.grad(f)
+
+x = W = [[2.]]
+print(dfdW(W, x, bout=tf.constant(1.0)))
+```
