@@ -1,3 +1,5 @@
+<meta name="google-site-verification" content="djBcXm7UmuubKFdsftGmii_Pm1FM_QfxNDOfxPBG5Jc" />
+
 I want to contribute to Google Tangent. But I don't want to install the many dependencies, including the huge TensorFlow package, on my iMac. So, I use Docker containers.
 
 As a developer, I am going to install tangent into the official TensorFlow Docker image; instead, I need to be able to run unit tests with the code I am editing. I do the following steps.
