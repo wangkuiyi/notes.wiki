@@ -63,6 +63,3 @@ For more about calling C/C++ code from Go, please refer to
 
 - https://github.com/golang/go/wiki/cgo
 - https://dave.cheney.net/tag/cgo
-
-https://software.intel.com/en-us/articles/intel-mkl-link-line-advisor
-```
